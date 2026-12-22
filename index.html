@@ -94,10 +94,11 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px so
 .gbeta{margin:18px 0 0;font-size:12px;color:#a99fc7}
 .vb{display:inline-block;margin:0 0 12px;padding:3px 11px;border-radius:999px;background:#f07fae;color:#2a0a1c;font:700 12.5px system-ui,sans-serif}
 .rf{margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--ln);color:var(--mut);font-size:12.5px;line-height:1.55}.rf h3{margin:0 0 8px;font:700 14px Georgia,serif;color:var(--tx)}.rf p{margin:0 0 8px}.rf a{color:var(--btn);word-break:break-all}
+.mkw{overflow:auto;max-height:70vh;border-radius:14px}.mkp{position:relative}.mkp img{display:block;width:100%;height:auto}.mkp svg{position:absolute;inset:0;width:100%;height:100%}#v select,#v input[type=password],#v #en{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
 </style></head><body>
 <header class="top"><div><b>Atlas</b><small>Atlas · Células · Quiz</small></div><button class="ic" id="th" aria-label="Alternar tema">◐</button></header>
 <main id="v"></main>
-<nav class="bar" aria-label="Seções"><button class="nb" data-t="home"><span>⌂</span>Início</button><button class="nb" data-t="atlas"><span>▦</span>Atlas</button><button class="nb" data-t="cells"><span>◍</span>Células</button><button class="nb" data-t="quiz"><span>✎</span>Quiz</button><button class="nb" data-t="flash"><span>❐</span>Flashcards</button></nav>
+<nav class="bar" aria-label="Seções"><button class="nb" data-t="home"><span>⌂</span>Início</button><button class="nb" data-t="atlas"><span>▦</span>Atlas</button><button class="nb" data-t="cells"><span>◍</span>Células</button><button class="nb" data-t="quiz"><span>✎</span>Quiz</button><button class="nb" data-t="flash"><span>❐</span>Flashcards</button><button class="nb" data-t="identificar"><span>➤</span>Identificar</button></nav>
 <script>
 const URL_ACESSO="https://script.google.com/macros/s/AKfycbwdBqgp9p-p-2pKt-Xcd7SihpnPpM5374JNvcXRj1Bh6GSziJ_3HNk4mwXPrbxJHPj6/exec";
 </script>
@@ -108,7 +109,7 @@ const CC={'Epitélio':GC['Epitélio'],'Conjuntivo e imune':GC['Tecido conjuntivo
 const GROUPS=Object.keys(GC);
 const REFS=`<p>JUNQUEIRA, Luiz Carlos Uchoa; CARNEIRO, José. <b>Histologia básica</b>: texto e atlas. 13. ed. Rio de Janeiro: Guanabara Koogan, 2017. 554 p.</p><p>SORENSON, Robert L.; BRELJE, T. Clark. <b>Histology Guide</b>: virtual microscopy laboratory. [S. l.]: University of Minnesota, [s. d.]. Disponível em: <a href="https://histologyguide.com" target="_blank" rel="noopener">https://histologyguide.com</a>. Acesso em: 21 dez. 2026.</p>`;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const sh=a=>a.slice().sort(()=>Math.random()-.5);
+const sh=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('hl_fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('hl_fav',JSON.stringify([...fav]))}catch(e){}};
@@ -138,15 +139,15 @@ function closeSheet(){const o=$('#sheet');if(o)o.remove();document.body.classLis
 function legend(s){const rel=C.filter(c=>c.t.includes(s.k));return `<span class="gp" style="--c:${GC[s.g]}">${s.g}</span><h2>${esc(s.a[0])}</h2><p class="nt">${esc(s.note)} · lâmina ${s.n}</p><h3>Componentes celulares</h3><p>${esc(s.a[1])}</p><h3>Utilidade</h3><p>${esc(s.a[2])}</p><h3>O que observar na lâmina</h3><p>${esc(s.a[3])}</p>`+(rel.length?`<h3>Células e estruturas relacionadas</h3><div class="chips wrap">${rel.map(c=>`<button class="chip" data-c="${esc(c.n)}" style="--c:${CC[c.c]}">${esc(c.n)}</button>`).join('')}</div>`:'')}
 function detail(){const s=DL[DI];let o=$('#sheet');if(!o){o=document.createElement('div');o.id='sheet';o.className='sheet';document.body.appendChild(o)}document.body.classList.add('lock');o.scrollTop=0;
 o.innerHTML=`<div class="sh-top" style="--c:${GC[s.g]}"><button id="cl" aria-label="Fechar">←</button><span>${DI+1} de ${DL.length}</span><button id="fv" aria-label="Favoritar">${fav.has(s.n)?'★':'☆'}</button></div><div class="sh-body"><button class="imgbtn" id="zm"><img src="${s.img}" alt="Lâmina ${s.n}"><i>Toque para ampliar</i></button><div class="legend" id="lg">${REV?legend(s):'<button class="cta" id="rv">Revelar legenda</button><p class="nt" style="text-align:center">Tente identificar o tecido antes de revelar.</p>'}</div><div class="nv"><button class="cta ghost" id="pv">‹ Anterior</button><button class="cta ghost" id="nx">Próxima ›</button></div></div>`;
-$('#cl').onclick=closeSheet;$('#zm').onclick=()=>zoom(s.img);$('#fv').onclick=()=>{fav.has(s.n)?fav.delete(s.n):fav.add(s.n);saveFav();detail();if(S.tab==='atlas')drawGrid()};
-const rv=$('#rv');if(rv)rv.onclick=()=>{REV=true;detail()};
-$('#pv').onclick=()=>{DI=(DI-1+DL.length)%DL.length;REV=!S.hide;detail()};$('#nx').onclick=()=>{DI=(DI+1)%DL.length;REV=!S.hide;detail()};
+$('#cl',o).onclick=closeSheet;$('#zm',o).onclick=()=>zoom(s.img);$('#fv',o).onclick=()=>{fav.has(s.n)?fav.delete(s.n):fav.add(s.n);saveFav();detail();if(S.tab==='atlas')drawGrid()};
+const rv=$('#rv',o);if(rv)rv.onclick=()=>{REV=true;detail()};
+$('#pv',o).onclick=()=>{DI=(DI-1+DL.length)%DL.length;REV=!S.hide;detail()};$('#nx',o).onclick=()=>{DI=(DI+1)%DL.length;REV=!S.hide;detail()};
 $$('[data-c]',o).forEach(b=>b.onclick=()=>{S.cq=b.dataset.c;S.cg='Todas';closeSheet();S.tab='cells';render();window.scrollTo(0,0)})}
-function cells(){$('#v').innerHTML=`<h2 class="ph">Componentes celulares</h2><p class="sub">${C.length} células e estruturas: aspecto na lâmina, função e onde encontrar.</p><button class="cta" id="tr">Treinar componentes (10 questões)</button><input id="cs" type="search" placeholder="Buscar célula ou estrutura…" value="${esc(S.cq)}" aria-label="Buscar componentes"><div class="chips">${['Todas',...Object.keys(CC)].map(g=>`<button class="chip ${S.cg===g?'on':''}" data-cg="${g}" ${CC[g]?`style="--c:${CC[g]}"`:''}>${g}</button>`).join('')}</div><div id="fgr"></div><div id="cl"></div>`;
+function cells(){$('#v').innerHTML=`<h2 class="ph">Componentes celulares</h2><p class="sub">${C.length} células e estruturas: aspecto na lâmina, função e onde encontrar.</p><button class="cta" id="tr">Treinar componentes (10 questões)</button><input id="cs" type="search" placeholder="Buscar célula ou estrutura…" value="${esc(S.cq)}" aria-label="Buscar componentes"><div class="chips">${['Todas',...Object.keys(CC)].map(g=>`<button class="chip ${S.cg===g?'on':''}" data-cg="${g}" ${CC[g]?`style="--c:${CC[g]}"`:''}>${g}</button>`).join('')}</div><div id="fgr"></div><div id="clist"></div>`;
 $('#cs').oninput=e=>{S.cq=e.target.value;drawCells()};$('#tr').onclick=ctStart;
 $$('[data-cg]').forEach(b=>b.onclick=()=>{S.cg=b.dataset.cg;$$('[data-cg]').forEach(x=>x.classList.toggle('on',x===b));drawCells()});drawCells()}
 function drawCells(){const q=S.cq.toLowerCase();$('#fgr').innerHTML=(!q&&(S.cg==='Todas'||S.cg==='Sangue e medula'))?`<details class="lin" style="--c:${CC['Sangue e medula']}"><summary><b>Linhagens do sangue: da medula ao sangue</b><small>quadro de referência</small></summary><div class="lb"><button class="imgbtn" id="lin" aria-label="Ampliar quadro de linhagens"><img loading="lazy" src="imagens/247.jpg" alt="Quadro com as células da medula óssea e do sangue em ordem de maturação"></button></div></details>`:'';const bl=$('#lin');if(bl)bl.onclick=()=>zoom('imagens/247.jpg');const L=C.filter(c=>(S.cg==='Todas'||c.c===S.cg)&&(!q||(c.n+' '+c.asp+' '+c.fun+' '+c.onde).toLowerCase().includes(q)));
-$('#cl').innerHTML=L.map(c=>{const ex=D.filter(s=>c.t.includes(s.k)).slice(0,5);return `<details class="cd" style="--c:${CC[c.c]}" ${q&&c.n.toLowerCase()===q?'open':''}><summary><b>${esc(c.n)}</b><small>${c.c}</small></summary><dl><dt>Aspecto na lâmina</dt><dd>${esc(c.asp)}</dd><dt>Função</dt><dd>${esc(c.fun)}</dd><dt>Onde encontrar</dt><dd>${esc(c.onde)}</dd></dl>${ex.length?`<div class="ex">${ex.map(s=>`<button data-ex="${s.n}" aria-label="Abrir lâmina ${s.n}"><img loading="lazy" decoding="async" src="${s.th||s.img}" alt="Lâmina ${s.n}"></button>`).join('')}</div>`:''}</details>`}).join('')||'<p class="empty">Nada encontrado.</p>';
+$('#clist').innerHTML=L.map(c=>{const ex=D.filter(s=>c.t.includes(s.k)).slice(0,5);return `<details class="cd" style="--c:${CC[c.c]}" ${q&&c.n.toLowerCase()===q?'open':''}><summary><b>${esc(c.n)}</b><small>${c.c}</small></summary><dl><dt>Aspecto na lâmina</dt><dd>${esc(c.asp)}</dd><dt>Função</dt><dd>${esc(c.fun)}</dd><dt>Onde encontrar</dt><dd>${esc(c.onde)}</dd></dl>${ex.length?`<div class="ex">${ex.map(s=>`<button data-ex="${s.n}" aria-label="Abrir lâmina ${s.n}"><img loading="lazy" decoding="async" src="${s.th||s.img}" alt="Lâmina ${s.n}"></button>`).join('')}</div>`:''}</details>`}).join('')||'<p class="empty">Nada encontrado.</p>';
 $$('.cd').forEach((d,i)=>$$('[data-ex]',d).forEach(b=>b.onclick=()=>{const ex=D.filter(s=>L[i].t.includes(s.k)).slice(0,5);REV=true;openDet(ex,ex.findIndex(s=>s.n==b.dataset.ex))}))}
 function mkQ(c){const t=Math.floor(Math.random()*4);const f=[x=>x.n,x=>x.fun,x=>x.n,x=>x.onde][t];
 const p=[['Qual célula ou estrutura tem este aspecto na lâmina?',c.asp],['Qual é a função de “'+c.n+'”?',''],['Qual célula ou estrutura exerce esta função?',c.fun],['Onde “'+c.n+'” é encontrada?','']][t];
@@ -171,7 +172,7 @@ $('#v').innerHTML=`<div class="pb"><i style="width:${(z.i*4+k)/(z.list.length*4)
 $('#zm').onclick=()=>zoom(s.img);
 $$('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=z.O[k][j]===s.a[k];z.sel=j;z.ok[k]=ok;if(ok)z.pts++;const g=z.bg[s.g]=z.bg[s.g]||[0,0];g[1]++;if(ok)g[0]++;qRun()});
 const nx=$('#nx');if(nx)nx.onclick=()=>{if(k<3){z.st++;z.sel=null;qRun()}else{if(!z.ok.every(Boolean))z.miss.push(s);z.i++;if(z.i>=z.list.length){z.done=true;qEnd()}else{qLoad();qRun()}}window.scrollTo(0,0)};
-$('#qx').onclick=()=>{z.done=true;QZ=z.miss.length?z:null;if(z.i>0||k>0)qEnd();else render()}}
+$('#qx').onclick=()=>{z.done=true;if(z.ok.includes(false)&&!z.miss.includes(s))z.miss.push(s);if(Object.keys(z.bg).length)qEnd();else{QZ=null;render()}}}
 function qEnd(){const z=QZ,tot=Object.values(z.bg).reduce((a,b)=>a+b[1],0),pc=tot?Math.round(z.pts/tot*100):0;
 $('#v').innerHTML=`<h2 class="ph">Resultado</h2><div class="ring" style="--p:${pc}%"><div>${pc}%</div></div><p class="sub" style="text-align:center">${z.pts} de ${tot} perguntas · ${z.miss.length} lâmina(s) com erro</p>${Object.entries(z.bg).map(([g,v])=>`<div class="gb" style="--c:${GC[g]}"><div><span>${g}</span><span>${v[0]}/${v[1]}</span></div><i style="width:${v[1]?v[0]/v[1]*100:0}%"></i></div>`).join('')}<button class="cta" id="r1">Novo quiz</button>${z.miss.length?'<button class="cta ghost" id="r2">Rever só as que errei</button>':''}`;
 $('#r1').onclick=()=>{QZ=z.miss.length?z:null;QZ&&(QZ.done=true);render();window.scrollTo(0,0)};const r2=$('#r2');if(r2)r2.onclick=()=>qStart(z.miss)}
@@ -201,5 +202,7 @@ catch(e){$('#erro').textContent='Não foi possível verificar o acesso. Confira 
 ocupado=false;$('#ok').disabled=false};
 $('#ok').onclick=tenta;$('#cod').onkeydown=e=>{if(e.key==='Enter')tenta()};
 if(salvo){$('#cod').value=salvo;tenta()}}
-entrar();
-</script></body></html>
+</script>
+<script src="marcacoes.js"></script>
+<script src="identificar.js"></script>
+<script>entrar();</script></body></html>
