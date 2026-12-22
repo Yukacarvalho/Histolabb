@@ -73,42 +73,32 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px so
 .fl img{display:block;width:100%;max-height:55vh;object-fit:contain;background:#fff}.fl>span{display:block;padding:12px 14px}.fl b{display:block;font:700 20px/1.3 Georgia,serif}.fl small{color:var(--mut)}
 .fl-nav{display:flex;gap:10px}.fl-nav button{flex:1}
 .gate{position:fixed;inset:0;z-index:50;overflow-y:auto;color:#f3eefc;padding:max(22px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));background:radial-gradient(110% 70% at 85% 0%,#3d2585 0%,transparent 60%),radial-gradient(90% 60% at 0% 100%,#7d2a62 0%,transparent 65%),#0e0920}
-.gw{max-width:1000px;margin:0 auto;min-height:100%;display:grid;gap:26px;align-content:center}
-.gv{display:grid;justify-items:center;gap:12px}
-.oc{position:relative;width:min(54vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#4a2a8a,#c93b76);box-shadow:0 0 0 3px rgba(255,255,255,.14),0 0 0 11px rgba(255,255,255,.05),0 26px 70px rgba(201,59,118,.35)}
+.gw{max-width:340px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;text-align:center}
+.gv{display:grid;justify-items:center;gap:18px}
+.oc{position:relative;width:min(84vw,44vh,380px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#4a2a8a,#c93b76);box-shadow:0 24px 70px rgba(201,59,118,.28)}
 .oc img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;animation:drift 40s ease-in-out infinite alternate}.oc img.on{opacity:1}
-.oc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 56%,rgba(8,4,20,.7) 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.oc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 70%,rgba(8,4,20,.45) 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 @keyframes drift{from{transform:translate(-3%,-2%) scale(1.02)}to{transform:translate(3%,2%) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.oc img{animation:none}}
 .gcap{margin:0;font-size:13px;line-height:1.4;color:#b9aed6;text-align:center;max-width:300px;min-height:2.8em;transition:opacity .5s ease}.gcap.sw{opacity:0}
-.gt{display:flex;flex-direction:column}.gt .gf{order:1;margin-bottom:22px}.gt .feat{order:2}.gt .tc{order:3}.gt .rf{order:5}
-.gt h1{margin:0 0 10px;font:700 clamp(38px,9vw,56px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.015em}
-.gt .lead{margin:0 0 6px;font:italic 19px/1.4 Georgia,serif;color:#e2d9f5}
-.gt p{margin:0 0 14px;color:#cfc5e8;max-width:52ch}
-.feat{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
-.feat li{padding-left:14px;border-left:3px solid #f07fae;color:#cfc5e8;line-height:1.4}
-.feat b{color:#fff}
-.tc{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.tc li{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#ece6fa}
-.tc li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.tc b{color:#b9aed6;font-weight:600}
-.gf{display:grid;gap:10px;max-width:420px}
-.gf label{font-weight:600;color:#fff}
-.gin{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:17px}
+.gt{width:100%}
+.gt h1{margin:0 0 8px;font:700 clamp(40px,11vw,52px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.015em}
+.gt .lead{margin:0 0 28px;font:italic 17px/1.4 Georgia,serif;color:#cfc5e8}
+.gf{display:grid;gap:10px}
+.gf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gin{width:100%;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;text-align:center}
 .gin::placeholder{color:#a99fc7}
-.gbtn{border:0;border-radius:14px;padding:14px 18px;background:#fff;color:#2d1f66;font:700 17px system-ui,sans-serif;cursor:pointer;min-height:50px}
+.gbtn{border:0;border-radius:999px;padding:14px 18px;background:#fff;color:#2d1f66;font:700 17px system-ui,sans-serif;cursor:pointer;min-height:50px}
 .gbtn:active{transform:scale(.98)}
-.gate #erro{color:#ffb3b6;font-size:14px;margin:0;min-height:1.4em}
+.gate #erro{color:#ffb3b6;font-size:14px;margin:0}.gate #erro:empty{position:absolute}
+.gbeta{margin:18px 0 0;font-size:12px;color:#a99fc7}
 .vb{display:inline-block;margin:0 0 12px;padding:3px 11px;border-radius:999px;background:#f07fae;color:#2a0a1c;font:700 12.5px system-ui,sans-serif}
 .rf{margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--ln);color:var(--mut);font-size:12.5px;line-height:1.55}.rf h3{margin:0 0 8px;font:700 14px Georgia,serif;color:var(--tx)}.rf p{margin:0 0 8px}.rf a{color:var(--btn);word-break:break-all}
-.gate .rf{margin-top:20px;border-top-color:rgba(255,255,255,.14);color:#b9aed6}.gate .rf h3{color:#e2d9f5}.gate .rf p{max-width:none;margin:0 0 8px;color:inherit}.gate .rf a{color:#e2d9f5}
-@media(min-width:860px){.gw{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}.gv{order:2}.oc{width:min(38vw,430px)}}
 </style></head><body>
 <header class="top"><div><b>Atlas</b><small>Atlas · Células · Quiz</small></div><button class="ic" id="th" aria-label="Alternar tema">◐</button></header>
 <main id="v"></main>
 <nav class="bar" aria-label="Seções"><button class="nb" data-t="home"><span>⌂</span>Início</button><button class="nb" data-t="atlas"><span>▦</span>Atlas</button><button class="nb" data-t="cells"><span>◍</span>Células</button><button class="nb" data-t="quiz"><span>✎</span>Quiz</button><button class="nb" data-t="flash"><span>❐</span>Flashcards</button></nav>
 <script>
-/* A lista de acesso NÃO fica aqui. Cole abaixo a URL do app da Web (Apps Script), que termina em /exec */
 const URL_ACESSO="https://script.google.com/macros/s/AKfycbwdBqgp9p-p-2pKt-Xcd7SihpnPpM5374JNvcXRj1Bh6GSziJ_3HNk4mwXPrbxJHPj6/exec";
 </script>
 <script>
@@ -130,7 +120,6 @@ $$('.nb').forEach(b=>b.onclick=()=>go(b.dataset.t));
 function go(t){S.tab=t;closeSheet();render();window.scrollTo(0,0)}
 function render(){$$('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));({home,atlas,cells,quiz,flash})[S.tab]()}
 function zoom(src){const v=document.createElement('div');v.className='vw';v.innerHTML='<button class="x" aria-label="Fechar">✕</button><div class="vp"><img src="'+src+'" alt="Lâmina ampliada"></div><div class="hint">Toque na imagem para ampliar e arraste para explorar</div>';document.body.appendChild(v);$('.x',v).onclick=()=>v.remove();$('img',v).onclick=e=>e.target.classList.toggle('z')}
-/* INÍCIO */
 function home(){const d=D[Math.floor(Math.random()*D.length)];
 $('#v').innerHTML=`<section class="hero"><p class="kick">Histologia · ${D.length} lâminas · ${C.length} componentes</p><h1>Reconheça cada lâmina.</h1><p>Atlas legendado, glossário de componentes celulares e quiz com 4 perguntas por lâmina, desenvolvido pela aluna Yuka Carvalho como forma de facilitar o aprendizado em histologia.</p><p style="margin-top:12px"><span class="vb" style="margin:0">Versão beta</span></p></section>
 <div class="cards"><button class="big" data-go="atlas" style="--c:#d6457f"><b>Atlas de lâminas</b><span>Navegue por grupo, busque, amplie e esconda a legenda para se testar.</span></button>
@@ -138,7 +127,6 @@ $('#v').innerHTML=`<section class="hero"><p class="kick">Histologia · ${D.lengt
 <button class="big" data-go="quiz" style="--c:#1d9a8c"><b>Quiz de múltipla escolha</b><span>Tecido, componentes, utilidade e achado visível, com placar por grupo.</span></button></div>
 <h3 class="serif" style="margin:18px 0 8px">Lâmina para observar agora</h3><button class="imgbtn" id="dd" style="cursor:pointer"><img src="${d.img}" alt="Lâmina sorteada"><i>Toque para ver a legenda</i></button><section class="rf"><h3>Referências</h3>${REFS}</section>`;
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('#dd').onclick=()=>{REV=true;openDet([d],0)}}
-/* ATLAS */
 function atl(){const q=S.q.toLowerCase();return D.filter(s=>(S.g==='Todos'||(S.g==='★'?fav.has(s.n):s.g===S.g))&&(!q||(s.a.join(' ')+' '+s.note+' '+s.g+' '+s.n).toLowerCase().includes(q)))}
 function atlas(){$('#v').innerHTML=`<h2 class="ph">Atlas</h2><input id="sq" type="search" placeholder="Buscar célula, tecido, coloração…" value="${esc(S.q)}" aria-label="Buscar lâminas"><div class="chips">${['Todos','★',...GROUPS].map(g=>`<button class="chip ${S.g===g?'on':''}" data-g="${g}" ${GC[g]?`style="--c:${GC[g]}"`:''}>${g==='★'?'★ Favoritas':g}</button>`).join('')}</div><label class="tg"><input type="checkbox" id="hd" ${S.hide?'checked':''}> Modo estudo: ocultar nomes</label><p class="cnt" id="cn"></p><div class="grid" id="gr"></div>`;
 $('#sq').oninput=e=>{S.q=e.target.value;drawGrid()};$('#hd').onchange=e=>{S.hide=e.target.checked;drawGrid()};
@@ -154,7 +142,6 @@ $('#cl').onclick=closeSheet;$('#zm').onclick=()=>zoom(s.img);$('#fv').onclick=()
 const rv=$('#rv');if(rv)rv.onclick=()=>{REV=true;detail()};
 $('#pv').onclick=()=>{DI=(DI-1+DL.length)%DL.length;REV=!S.hide;detail()};$('#nx').onclick=()=>{DI=(DI+1)%DL.length;REV=!S.hide;detail()};
 $$('[data-c]',o).forEach(b=>b.onclick=()=>{S.cq=b.dataset.c;S.cg='Todas';closeSheet();S.tab='cells';render();window.scrollTo(0,0)})}
-/* CÉLULAS */
 function cells(){$('#v').innerHTML=`<h2 class="ph">Componentes celulares</h2><p class="sub">${C.length} células e estruturas: aspecto na lâmina, função e onde encontrar.</p><button class="cta" id="tr">Treinar componentes (10 questões)</button><input id="cs" type="search" placeholder="Buscar célula ou estrutura…" value="${esc(S.cq)}" aria-label="Buscar componentes"><div class="chips">${['Todas',...Object.keys(CC)].map(g=>`<button class="chip ${S.cg===g?'on':''}" data-cg="${g}" ${CC[g]?`style="--c:${CC[g]}"`:''}>${g}</button>`).join('')}</div><div id="fgr"></div><div id="cl"></div>`;
 $('#cs').oninput=e=>{S.cq=e.target.value;drawCells()};$('#tr').onclick=ctStart;
 $$('[data-cg]').forEach(b=>b.onclick=()=>{S.cg=b.dataset.cg;$$('[data-cg]').forEach(x=>x.classList.toggle('on',x===b));drawCells()});drawCells()}
@@ -171,7 +158,6 @@ const q=z.q[z.i],p=q.sel;const ex=D.filter(s=>q.c.t.includes(s.k)).slice(0,4);
 $('#v').innerHTML=`<div class="pb"><i style="width:${z.i/z.q.length*100}%"></i></div><div class="meta"><span>Questão ${z.i+1} de ${z.q.length}</span><span>${z.pts} pts</span></div><h3 class="qt">${esc(q.p)}</h3>${q.ctx?`<div class="legend" style="margin-top:0">${esc(q.ctx)}</div>`:''}`+q.o.map((o,j)=>`<button class="opt ${p===null?'':o===q.a?'ok':j===p?'no':''}" data-j="${j}" ${p===null?'':'disabled'}>${esc(o)}</button>`).join('')+(p!==null?`<div class="legend"><b>${esc(q.c.n)}</b><h3>Aspecto na lâmina</h3><p>${esc(q.c.asp)}</p><h3>Função</h3><p>${esc(q.c.fun)}</p><h3>Onde encontrar</h3><p>${esc(q.c.onde)}</p>${ex.length?`<div class="ex" style="padding:10px 0 0">${ex.map(s=>`<button data-ex="${s.n}"><img loading="lazy" src="${s.th||s.img}" alt="Lâmina ${s.n}"></button>`).join('')}</div>`:''}</div><button class="cta" id="nx">${z.i+1<z.q.length?'Próxima':'Ver resultado'}</button>`:'')+`<button class="cta ghost sm" id="qx">Sair do treino</button>`;
 $$('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;q.sel=j;if(q.o[j]===q.a)z.pts++;ctRun()});$$('[data-ex]').forEach(b=>b.onclick=()=>{REV=true;openDet(ex,ex.findIndex(s=>s.n==b.dataset.ex))});
 const nx=$('#nx');if(nx)nx.onclick=()=>{z.i++;ctRun();window.scrollTo(0,0)};$('#qx').onclick=()=>{CT=null;render()}}
-/* QUIZ */
 const QN=['Observando a lâmina: que tecido ou estrutura é este?','Quais componentes celulares formam o que você vê?','Qual é a utilidade (função) do que está representado?','Qual achado visível na lâmina sustenta o seu diagnóstico?'];
 function opts(s,k){const seen=new Set([s.a[k]]),pool=sh(D.filter(x=>x.a[0]!==s.a[0])),c=[...pool.filter(x=>x.g===s.g),...pool.filter(x=>x.g!==s.g)],r=[s.a[k]];for(const x of c){if(r.length>=4)break;if(!seen.has(x.a[k])){seen.add(x.a[k]);r.push(x.a[k])}}return sh(r)}
 function quiz(){if(CT){ctRun();return}if(QZ&&!QZ.done){qRun();return}
@@ -189,7 +175,6 @@ $('#qx').onclick=()=>{z.done=true;QZ=z.miss.length?z:null;if(z.i>0||k>0)qEnd();e
 function qEnd(){const z=QZ,tot=Object.values(z.bg).reduce((a,b)=>a+b[1],0),pc=tot?Math.round(z.pts/tot*100):0;
 $('#v').innerHTML=`<h2 class="ph">Resultado</h2><div class="ring" style="--p:${pc}%"><div>${pc}%</div></div><p class="sub" style="text-align:center">${z.pts} de ${tot} perguntas · ${z.miss.length} lâmina(s) com erro</p>${Object.entries(z.bg).map(([g,v])=>`<div class="gb" style="--c:${GC[g]}"><div><span>${g}</span><span>${v[0]}/${v[1]}</span></div><i style="width:${v[1]?v[0]/v[1]*100:0}%"></i></div>`).join('')}<button class="cta" id="r1">Novo quiz</button>${z.miss.length?'<button class="cta ghost" id="r2">Rever só as que errei</button>':''}`;
 $('#r1').onclick=()=>{QZ=z.miss.length?z:null;QZ&&(QZ.done=true);render();window.scrollTo(0,0)};const r2=$('#r2');if(r2)r2.onclick=()=>qStart(z.miss)}
-/* FLASHCARDS */
 let FC=null;
 function fcStart(g){const l=g==='Todas'?D:D.filter(s=>s.g===g);FC={g,list:l,i:0,v:false};fcRun()}
 function flash(){FC?fcRun():fcStart('Todas')}
@@ -198,12 +183,11 @@ $('#v').innerHTML=`<h2 class="ph">Flashcards</h2><div class="chips">${['Todas',.
 $$('[data-f]').forEach(b=>b.onclick=()=>fcStart(b.dataset.f));
 const move=d=>{z.i=(z.i+d+n)%n;z.v=false;fcRun()};
 $('#fl').onclick=()=>{z.v=!z.v;fcRun()};$('#fp').onclick=()=>move(-1);$('#fn').onclick=()=>move(1)}
-/* ACESSO */
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 async function liberado(t){const r=await fetch(URL_ACESSO,{method:'POST',body:t,signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;return (await r.json()).ok===true}
 function entrar(){let salvo='';try{salvo=sessionStorage.getItem('hl_user')||''}catch(e){}
-const ord=sh(D);let oi=0;const s0=ord[0];const chips=Object.keys(GC).map(k=>`<li style="--c:${GC[k]}">${k} <b>${D.filter(x=>x.g===k).length}</b></li>`).join('');
-const g=document.createElement('div');g.className='gate';g.innerHTML=`<div class="gw"><div class="gv"><div class="oc"><img class="on" id="o1" src="${s0.img}" alt=""><img id="o2" alt=""></div><p class="gcap" id="gcap">Lâmina ${s0.n}: ${s0.a[0]}</p></div><div class="gt"><h1>Histolab</h1><p class="lead">Atlas de histologia para estudar no computador ou no celular.</p><p><span class="vb">Versão beta</span></p><p>Reúne ${D.length} lâminas de microscopia, cada uma com legenda do que observar, para você revisar os tecidos da disciplina onde e como preferir.</p><ul class="feat"><li><b>Atlas:</b> busque por tecido, célula ou coloração e salve suas lâminas favoritas.</li><li><b>Células:</b> ${C.length} fichas com aspecto, função e onde encontrar cada uma.</li><li><b>Quiz e flashcards:</b> teste se você reconhece o que acabou de estudar.</li></ul><ul class="tc" aria-label="Tecidos do atlas">${chips}</ul><div class="gf"><label for="cod">Matrícula ou nome completo</label><input class="gin" type="text" id="cod" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="erro" role="alert"></p><button class="gbtn" id="ok">Entrar no atlas</button></div><section class="rf"><h3>Referências</h3>${REFS}</section></div></div>`;
+const ord=sh(D);let oi=0;const s0=ord[0];
+const g=document.createElement('div');g.className='gate';g.innerHTML=`<div class="gw"><div class="gv"><div class="oc"><img class="on" id="o1" src="${s0.img}" alt=""><img id="o2" alt=""></div><p class="gcap" id="gcap">Lâmina ${s0.n}: ${s0.a[0]}</p></div><div class="gt"><h1>Histolab</h1><p class="lead">Atlas de histologia para estudar onde quiser.</p><div class="gf"><label for="cod">Matrícula ou nome completo</label><input class="gin" type="text" id="cod" placeholder="Matrícula ou nome completo" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="erro" role="alert"></p><button class="gbtn" id="ok">Entrar no atlas</button></div><p class="gbeta">Versão beta</p></div></div>`;
 document.body.appendChild(g);
 let cur=1;const im=[$('#o1'),$('#o2')],gc=$('#gcap');
 const tick=()=>{if(!g.isConnected){clearInterval(tm);return}if(document.hidden)return;oi=(oi+1)%ord.length;const x=ord[oi],pre=new Image();pre.onload=()=>{if(!g.isConnected)return;const nx=im[cur],pv=im[1-cur];nx.src=x.img;nx.classList.add('on');pv.classList.remove('on');cur=1-cur;gc.classList.add('sw');setTimeout(()=>{gc.textContent='Lâmina '+x.n+': '+x.a[0];gc.classList.remove('sw')},500)};pre.src=x.img};
