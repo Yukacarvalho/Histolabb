@@ -1,5 +1,5 @@
 /* Seção "Identificar" (alunos) e "Editor" (acesso: endereço do site + #editor) */
-const HASH_EDITOR='7416f22b95085dac84cc8ca11a478d6d0e893f7dd5434c939534075af709d84a';
+const HASH_EDITOR='fcb676364366bfd4afc1cee68dade32ac56357bf374ae8bc5549d9dd7b3a5a62';
 const PUB=window.MARCAS||{};
 let ED=false;try{ED=sessionStorage.getItem('hl_ed')==='1'}catch(e){}
 let MK=PUB;
@@ -22,7 +22,10 @@ function desenha(lista,{so=-1,sel=-1,nomes=false}={}){
   if(m.t==='seta'){const x2=m.x2*W,y2=m.y2*H,a=Math.atan2(y2-y,x2-x),p=d=>`${x2-15*u*Math.cos(a+d)},${y2-15*u*Math.sin(a+d)}`,path=`M${x} ${y}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`;
    f=`<path d="${path}" fill="none" stroke="#fff" stroke-width="${7*u}" stroke-linecap="round"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${3.5*u}" stroke-linecap="round"/>`}
   const rot=nomes||i===sel&&I.modo==='ver';
-  return `<g data-i="${i}" style="cursor:pointer">${f}<circle cx="${lx}" cy="${ly}" r="${12*u}" fill="${c}" stroke="#fff" stroke-width="${2*u}"/><text x="${lx}" y="${ly}" text-anchor="middle" dy=".35em" font-size="${13*u}" font-weight="700" fill="${i===sel?'#111':'#fff'}">${i+1}</text>${rot?`<text x="${lx}" y="${ly-18*u}" text-anchor="${m.x<.25?'start':m.x>.75?'end':'middle'}" font-size="${15*u}" font-weight="700" fill="#111" stroke="#fff" stroke-width="${4*u}" paint-order="stroke">${esc(m.nome)}</text>`:''}</g>`}).join('');
+  return `<g data-i="${i}" style="cursor:pointer">${f}<circle cx="${lx}" cy="${ly}" r="${12*u}" fill="${c}" stroke="#fff" stroke-width="${2*u}"/><text x="${lx}" y="${ly}" text-anchor="middle" dy=".35em" font-family="'Times New Roman',Times,serif" font-size="${14*u}" font-weight="400" fill="${i===sel?'#111':'#fff'}">${i+1}</text>${rot?`<text x="${lx}" y="${ly-18*u}" text-anchor="${m.x<.25?'start':m.x>.75?'end':'middle'}" class="rot" font-family="'Times New Roman',Times,serif" font-weight="400" font-size="${15*u}" fill="#fff">${esc(m.nome)}</text>`:''}</g>`}).join('');
+ /* etiqueta escura atrás de cada nome */
+ svg.querySelectorAll('.rot').forEach(t=>{const b=t.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  Object.entries({x:b.x-6*u,y:b.y-3*u,width:b.width+12*u,height:b.height+6*u,rx:6*u,fill:'rgba(20,16,32,.85)'}).forEach(([k,v])=>r.setAttribute(k,v));t.before(r)});
 }
 const ligaZoom=f=>$('#mz').onclick=()=>{I.zoom=!I.zoom;f()};
 
@@ -52,6 +55,7 @@ function salvar(){try{localStorage.setItem('hl_mk',JSON.stringify(MK))}catch(e){
 function editor(){
  if(!ED){$('#v').innerHTML=`<h2 class="ph">Editor</h2><p class="sub">Área restrita.</p><input type="password" id="pw" aria-label="Senha do editor" placeholder="Senha"><button class="cta" id="pk">Entrar</button><p id="pe" role="alert"></p>`;
   $('#pk').onclick=async()=>{if(await sha($('#pw').value)!==HASH_EDITOR){$('#pe').textContent='Senha incorreta.';return}ED=true;try{sessionStorage.setItem('hl_ed','1')}catch(e){}MK=rascunho()||structuredClone(PUB);mostraEd();editor()};return}
+ I.q=null;I.sel=-1;I.n=null;
  const s=lam(I.ed),L=marks(I.ed);
  $('#v').innerHTML=`<h2 class="ph">Editor de marcações</h2><select id="el" aria-label="Lâmina">${D.map(d=>`<option value="${d.n}" ${d.n===s.n?'selected':''}>${d.n} · ${esc(d.a[0])}${marks(d.n).length?' ✔':''}</option>`).join('')}</select><input id="en" list="ec" placeholder="1) Nome do componente" value="${esc(I.nome)}" aria-label="Nome do componente"><datalist id="ec">${C.map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist><p class="sub">2) Ponto: toque. Região ou seta: arraste (a ponta da seta fica onde soltar). Use “Rolar” para mover a imagem ampliada.</p><div class="chips">${[['ponto','Ponto'],['regiao','Região'],['seta','Seta'],['rolar','Rolar']].map(([v,t])=>botao('t',v,t,I.tool===v)).join('')}</div>${palco(s)}<div>${L.map((m,i)=>`<p>${i+1}. ${esc(m.nome)} <button class="chip" data-x="${i}">Excluir</button></p>`).join('')}</div><button class="cta" id="pb">Baixar marcacoes.js (publicar)</button><button class="cta ghost" id="dr">Descartar rascunho</button><button class="cta ghost" id="so">Sair do editor</button>`;
  const liga=()=>desenha(L,{nomes:true});liga();ligaZoom(editor);
@@ -79,3 +83,8 @@ addEventListener('hashchange',()=>{if(location.hash==='#editor'&&!$('.gate'))go(
 addEventListener('keydown',e=>{if(e.key==='Escape'){const v=$('.vw');v?v.remove():closeSheet()}});
 /* Dificulta que iniciantes vejam o código: Ctrl+U (com ou sem tecla Windows) fecha o site */
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='u'){e.preventDefault();window.close();document.body.innerHTML='';location.replace('about:blank')}},true);
+/* mantém a rolagem (inclusive da imagem ampliada) ao redesenhar a mesma lâmina */
+function semPular(f,chave){let ant;return()=>{const w=$('.mkw'),k=chave(),p=w&&k===ant?[scrollX,scrollY,w.scrollLeft,w.scrollTop]:null;f();ant=k;
+ const img=$('.mkp img');if(!p||!img)return;const volta=()=>{const n=$('.mkw');if(!n)return;n.scrollLeft=p[2];n.scrollTop=p[3];scrollTo(p[0],p[1])};
+ img.complete?volta():img.addEventListener('load',volta,{once:true})}}
+editor=semPular(editor,()=>'e'+I.ed);identificar=semPular(identificar,()=>'i'+I.n);
