@@ -91,7 +91,7 @@ input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px so
 .gbtn{border:0;border-radius:999px;padding:14px 18px;background:#fff;color:#2d1f66;font:700 17px system-ui,sans-serif;cursor:pointer;min-height:50px}
 .gbtn:active{transform:scale(.98)}
 .gate #erro{color:#ffb3b6;font-size:14px;margin:0}.gate #erro:empty{position:absolute}
-.gbeta{margin:18px 0 0;font-size:12px;color:#a99fc7}
+.gajuda{margin-top:18px;font-size:14px;color:#e6e0f7}.gajuda p{margin:0 0 8px}.gajuda input,.gajuda textarea{display:block;width:100%;margin:4px 0 12px;padding:12px;border-radius:14px;border:1.5px solid #6b5b9e;background:#1d1540;color:#fff;font:16px system-ui,sans-serif}.gajuda textarea{min-height:90px;resize:vertical}.gbeta{margin:18px 0 0;font-size:12px;color:#a99fc7}
 .vb{display:inline-block;margin:0 0 12px;padding:3px 11px;border-radius:999px;background:#f07fae;color:#2a0a1c;font:700 12.5px system-ui,sans-serif}
 .rf{margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--ln);color:var(--mut);font-size:12.5px;line-height:1.55}.rf h3{margin:0 0 8px;font:700 14px Georgia,serif;color:var(--tx)}.rf p{margin:0 0 8px}.rf a{color:var(--btn);word-break:break-all}
 .mkw{overflow:auto;max-height:70vh;border-radius:14px}.mkp{position:relative}.mkp img{display:block;width:100%;height:auto}.mkp svg{position:absolute;inset:0;width:100%;height:100%}#v select,#v input[type=password],#v #en,#v #rp{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
@@ -190,16 +190,25 @@ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 async function liberado(t){const r=await fetch(URL_ACESSO,{method:'POST',body:t,signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;return (await r.json()).ok===true}
 function entrar(){let salvo='';try{salvo=sessionStorage.getItem('hl_user')||''}catch(e){}
 const ord=sh(D);let oi=0;const s0=ord[0];
-const g=document.createElement('div');g.className='gate';g.innerHTML=`<div class="gw"><div class="gv"><div class="oc"><img class="on" id="o1" src="${s0.img}" alt=""><img id="o2" alt=""></div><p class="gcap" id="gcap">Lâmina ${s0.n}: ${s0.a[0]}</p></div><div class="gt"><h1>Histolab</h1><p class="lead">Atlas de histologia para estudar onde quiser.</p><div class="gf"><label for="cod">Matrícula ou nome completo</label><input class="gin" type="text" id="cod" placeholder="Matrícula ou nome completo" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="erro" role="alert"></p><button class="gbtn" id="ok">Entrar no atlas</button></div><p class="gbeta">Versão beta</p></div></div>`;
+const g=document.createElement('div');g.className='gate';g.innerHTML=`<div class="gw"><div class="gv"><div class="oc"><img class="on" id="o1" src="${s0.img}" alt=""><img id="o2" alt=""></div><p class="gcap" id="gcap">Lâmina ${s0.n}: ${s0.a[0]}</p></div><div class="gt"><h1>Histolab</h1><p class="lead">Atlas de histologia para estudar onde quiser.</p><div class="gf"><label for="cod">Matrícula ou nome completo</label><input class="gin" type="text" id="cod" placeholder="Matrícula ou nome completo" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="erro" role="alert"></p><button class="gbtn" id="ok">Entrar no atlas</button></div><div class="gajuda" id="ajuda" hidden><p>Não conseguiu entrar? Mande uma mensagem ao desenvolvedor.</p><label for="mmail">Seu e-mail, para receber a resposta</label><input type="email" id="mmail" maxlength="100" autocomplete="email"><label for="mtxt">Mensagem</label><textarea id="mtxt" maxlength="1000"></textarea><button class="gbtn" id="menv">Enviar mensagem</button><p id="mst" role="status"></p></div><p class="gbeta">Versão beta</p></div></div>`;
 document.body.appendChild(g);
 let cur=1;const im=[$('#o1'),$('#o2')],gc=$('#gcap');
 const tick=()=>{if(!g.isConnected){clearInterval(tm);return}if(document.hidden)return;oi=(oi+1)%ord.length;const x=ord[oi],pre=new Image();pre.onload=()=>{if(!g.isConnected)return;const nx=im[cur],pv=im[1-cur];nx.src=x.img;nx.classList.add('on');pv.classList.remove('on');cur=1-cur;gc.classList.add('sw');setTimeout(()=>{gc.textContent='Lâmina '+x.n+': '+x.a[0];gc.classList.remove('sw')},500)};pre.src=x.img};
 const tm=setInterval(tick,6500);document.body.classList.add('lock');const app=[...document.body.querySelectorAll('header,main,nav')];app.forEach(x=>x.inert=true);
 let ocupado=false;
-const tenta=async()=>{const v=$('#cod').value.trim();if(!v||ocupado)return;ocupado=true;$('#ok').disabled=true;$('#erro').textContent='Verificando…';
+let falha={quem:'',motivo:''};
+const pedirAjuda=(quem,motivo)=>{falha={quem,motivo};$('#mst').textContent='';$('#ajuda').hidden=false};
+$('#menv').onclick=async()=>{const email=$('#mmail').value.trim(),texto=$('#mtxt').value.trim(),st=$('#mst'),b=$('#menv');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent='Digite um e-mail válido.';return}
+if(!texto){st.textContent='Escreva sua mensagem.';return}
+b.disabled=true;st.textContent='Enviando…';
+try{const r=await fetch(URL_ACESSO+'?acao=mensagem',{method:'POST',body:JSON.stringify({...falha,email,texto}),signal:AbortSignal.timeout(20000)});if(!r.ok||(await r.json()).enviado!==true)throw 0;$('#mtxt').value='';st.textContent='Mensagem enviada.'}
+catch(e){st.textContent='Não foi possível enviar. Tente de novo mais tarde.'}
+b.disabled=false};
+const tenta=async()=>{const v=$('#cod').value.trim();if(!v||ocupado)return;ocupado=true;$('#ok').disabled=true;$('#erro').textContent='Verificando…';$('#ajuda').hidden=true;
 try{if(await liberado(v)){try{sessionStorage.setItem('hl_user',v)}catch(e){}g.remove();clearInterval(tm);document.body.classList.remove('lock');app.forEach(x=>x.inert=false);render()}
-else{try{sessionStorage.removeItem('hl_user')}catch(e){}$('#erro').textContent='Não encontrado na lista. Confira e tente de novo, ou fale com o professor.'}}
-catch(e){$('#erro').textContent='Não foi possível verificar o acesso. Confira sua internet e tente de novo.'}
+else{try{sessionStorage.removeItem('hl_user')}catch(e){}$('#erro').textContent='Não encontrado na lista. Confira e tente de novo, ou fale com o professor.';pedirAjuda(v,'não encontrado na lista')}}
+catch(e){$('#erro').textContent='Não foi possível verificar o acesso. Confira sua internet e tente de novo.';pedirAjuda(v,'não foi possível verificar o acesso')}
 ocupado=false;const bt=$('#ok');if(bt)bt.disabled=false};
 $('#ok').onclick=tenta;$('#cod').onkeydown=e=>{if(e.key==='Enter')tenta()};
 if(salvo){$('#cod').value=salvo;tenta()}}
